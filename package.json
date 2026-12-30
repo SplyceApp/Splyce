@@ -1,0 +1,43 @@
+{
+  "name": "splyce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "All-or-nothing swaps of native coins between people on different blockchains.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check:dist": "node scripts/build.js --check",
+    "contract": "node scripts/compile-contract.js",
+    "check:contract": "node scripts/compile-contract.js --check",
+    "dev": "node scripts/dev.js",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "node --test test/unit/*.test.js test/contract/*.test.js test/api/*.test.js",
+    "test:e2e": "node --test --test-concurrency=1 test/e2e/*.test.js"
+  },
+  "dependencies": {
+    "@noble/curves": "2.5.2",
+    "@noble/hashes": "2.5.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@fontsource-variable/funnel-display": "^6.0.0",
+    "@fontsource-variable/geist": "^6.0.1",
+    "@foundry-rs/anvil": "^1.7.1",
+    "@web3icons/core": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "miniflare": "^5.20261217.1",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "solc": "^0.8.28"
+  },
+  "overrides": {
+    "tmp": "^0.2.7"
+  }
+}

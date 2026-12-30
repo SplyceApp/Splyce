@@ -1,0 +1,3 @@
+* text=auto eol=lf
+dist/splyce.js linguist-generated
+contracts/SplyceLock.json linguist-generated
