@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Splyce: people are the bridge</title>
+    <meta
+      name="description"
+      content="Swap native coins directly with other people, across nine blockchains. The payments are linked: everyone gets paid, or everyone gets refunded."
+    />
+    <meta property="og:title" content="Splyce. People are the bridge." />
+    <meta
+      property="og:description"
+      content="Swap native coins with other people, across blockchains. Everyone gets paid, or everyone gets refunded."
+    />
+    <meta name="theme-color" content="#060607" />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <script>
+      /* %HEAD% */
+    </script>
+    <style>
+      /* %STYLES% */
+    </style>
+  </head>
+  <body data-view="home" class="dk">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="mark" viewBox="0 0 64 64">
+        <path class="a" d="M55 8V19H23.75a3.75 3.75 0 0 0 0 7.5H33.8L26.8 37.5H23.75A14.75 14.75 0 0 1 23.75 8Z" />
+        <path class="b" d="M9 56V45H40.25a3.75 3.75 0 0 0 0-7.5H30.2L37.2 26.5H40.25A14.75 14.75 0 0 1 40.25 56Z" />
+      </symbol>
+    </svg>
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <div id="intro" aria-hidden="true">
+      <div class="veil"></div>
+      <div class="brand">
+        <svg viewBox="0 0 64 64">
+          <path class="a" d="M55 8V19H23.75a3.75 3.75 0 0 0 0 7.5H33.8L26.8 37.5H23.75A14.75 14.75 0 0 1 23.75 8Z" />
+          <path class="b" d="M9 56V45H40.25a3.75 3.75 0 0 0 0-7.5H30.2L37.2 26.5H40.25A14.75 14.75 0 0 1 40.25 56Z" /></svg
+        ><span>Splyce</span>
+      </div>
+    </div>
+
+    <main class="v-home">
+      <div id="head">
+        <div class="w">
+          <a class="brand" href="/" data-go="home"
+            ><svg aria-hidden="true"><use href="#mark" /></svg>Splyce</a
+          >
+          <nav aria-label="Main">
+            <a href="#people">How it works</a><a href="#networks">Networks</a><a href="#security">Security</a
+            ><a href="#developers">Developers</a><a href="#source">Open source</a><a href="#token">Token</a>
+          </nav>
+          <a class="btn" href="/app" data-go="app">Open app</a>
+        </div>
+      </div>
+
+      <section class="hero" id="hero">
+        <div class="w">
+          <div class="t">
+            <h1>
+              <span class="ln"><span>People are</span></span> <span class="ln"><span>the bridge</span></span>
+            </h1>
+            <p class="lead">
+              You have Bitcoin and want Solana. Someone out there has Solana and wants Bitcoin. Splyce links your two payments: everyone
+              gets paid, or everyone gets refunded.
+            </p>
+            <div class="cta"><a class="btn" href="/app" data-go="app">Open app</a><a class="btn o" href="#people">See how it works</a></div>
+          </div>
+          <div class="dock">
+            <div class="win ask" id="ask">
+              <div>
+                <label for="hs-amt">You give</label>
+                <div class="v">
+                  <input id="hs-amt" inputmode="decimal" autocomplete="off" value="0.05" /><button
+                    class="pick"
+                    id="hs-give"
+                    aria-haspopup="dialog"
+                  ></button>
+                </div>
+              </div>
+              <button class="sw" id="hs-flip" aria-label="Switch the two coins">
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M2 6h13m0 0-3-3m3 3-3 3M16 12H3m0 0 3-3m-3 3 3 3" />
+                </svg>
+              </button>
+              <div>
+                <span class="l">You receive</span>
+                <div class="v"><output id="hs-get">0</output><button class="pick" id="hs-want" aria-haspopup="dialog"></button></div>
+              </div>
+              <div class="how"><span class="l">Route</span><b id="hs-how">Looking for a route</b></div>
+              <div class="go"><a class="btn" id="hgo" href="/app" data-go="app">Swap</a></div>
+              <dl class="stat">
+                <div>
+                  <dt>Open offers, practice network</dt>
+                  <dd id="m-offers">–</dd>
+                </div>
+                <div>
+                  <dt>Value on offer</dt>
+                  <dd id="m-value">–</dd>
+                </div>
+                <div>
+                  <dt>Swaps settled</dt>
+                  <dd id="m-swaps">–</dd>
+                </div>
+                <div>
+                  <dt>Average time</dt>
+                  <dd id="m-time">–</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec avail" aria-labelledby="av-h">
+        <div class="w">
+          <div class="avh">
+            <h3 id="av-h">Nine blockchains to swap between</h3>
+            <p>Open in practice mode. Pick the coin you want to receive.</p>
+          </div>
+          <div class="chs" id="chs"></div>
+        </div>
+      </section>
+
+      <section class="sec" id="people">
+        <div class="w pad">
+          <div class="two">
+            <h2>Every swap is a deal between people</h2>
+            <p class="lead">
+              No pool, no custodian, no wrapped coin. Splyce finds people whose wishes fit together, then makes sure they all pay each other
+              or nobody does.
+            </p>
+          </div>
+          <div class="win ppl">
+            <div class="wh">
+              <div class="seg" id="pp-n" role="group" aria-label="Number of people">
+                <button data-n="2">Two people</button><button data-n="3">Three</button><button data-n="4">Four</button>
+              </div>
+              <span>An example, at today's prices</span>
+            </div>
+            <div class="ring" id="pp"></div>
+            <div class="pps">
+              <p class="dis" id="pp-h"></p>
+              <p class="mute" id="pp-p"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec how-s" id="protocol">
+        <div class="w">
+          <div class="pin">
+            <div class="in">
+              <h2>One missing payment undoes them all</h2>
+              <ol class="stp" id="hs"></ol>
+            </div>
+            <div class="view" id="hv">
+              <div class="cap">
+                <div>
+                  <div class="dis num" id="hv-b"></div>
+                  <p id="hv-s"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lt">
+        <div class="w pad">
+          <div class="two in">
+            <h2>A bridge holds everyone's coins. Splyce holds none.</h2>
+            <p class="lead">
+              Your coin waits in a lock on its own chain. That lock can pay the person you agreed with, or pay you back. Nothing else.
+            </p>
+          </div>
+          <div class="duo">
+            <div>
+              <div class="pic" id="p-vault"></div>
+              <h3>Lock-and-mint bridge</h3>
+              <dl>
+                <div>
+                  <dt>You receive</dt>
+                  <dd>A wrapped copy, backed by a vault</dd>
+                </div>
+                <div>
+                  <dt>Coins wait in</dt>
+                  <dd>One vault shared by everybody</dd>
+                </div>
+                <div>
+                  <dt>If it stops</dt>
+                  <dd>You wait for the operator</dd>
+                </div>
+              </dl>
+            </div>
+            <div>
+              <div class="pic" id="p-link"></div>
+              <h3>Splyce</h3>
+              <dl>
+                <div>
+                  <dt>You receive</dt>
+                  <dd>The native coin, on its own chain</dd>
+                </div>
+                <div>
+                  <dt>Coins wait in</dt>
+                  <dd>A lock per payment, each on its own chain</dd>
+                </div>
+                <div>
+                  <dt>If it stops</dt>
+                  <dd>The deadline passes and you take your coins back</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="networks">
+        <div class="w pad">
+          <div class="two in">
+            <h2>Nine networks, one book</h2>
+            <p class="lead">Each square is one second. The bright ones are first confirmations, at the real pace of every chain.</p>
+          </div>
+          <div class="win nt" id="rh">
+            <table>
+              <thead>
+                <tr>
+                  <th>Network</th>
+                  <th>One minute</th>
+                  <th class="h">First confirmation</th>
+                  <th class="h">Lock contract</th>
+                  <th>Open on</th>
+                </tr>
+              </thead>
+              <tbody id="nt"></tbody>
+            </table>
+          </div>
+          <p class="mute in" id="ch-note" style="margin-top: 18px; max-width: 78ch; font-size: 15px"></p>
+        </div>
+      </section>
+
+      <section class="lt" id="security">
+        <div class="w pad">
+          <div class="two in">
+            <h2>Deadlines live in the contract, not with us</h2>
+            <div>
+              <p class="lead">
+                Splyce cannot move locked coins, extend a deadline or change who gets paid. Drag the clock to see who can act.
+              </p>
+              <div class="cta" style="margin-top: 22px">
+                <button class="btn" id="noshow">Run a no-show test</button
+                ><a class="btn o" href="/SplyceLock.sol" target="_blank" rel="noopener">Read the contract</a>
+              </div>
+            </div>
+          </div>
+          <div class="win" style="margin-top: clamp(36px, 4vw, 60px)">
+            <div class="clk" style="margin: 0; border-bottom: 1px solid var(--line)">
+              <div>
+                <div id="ck-l"></div>
+                <input
+                  class="rg"
+                  id="ck-r"
+                  type="range"
+                  min="0"
+                  max="210"
+                  step="5"
+                  value="70"
+                  aria-label="Time since the swap started, in minutes"
+                />
+              </div>
+              <div>
+                <div class="big num" id="ck"></div>
+                <p id="ck-t" style="margin-top: 12px; min-height: 72px"></p>
+                <p class="mute" style="font-size: 14px; margin-top: 8px">Three people, testnet settings.</p>
+              </div>
+            </div>
+            <dl class="know">
+              <div>
+                <dt>Matching can take time</dt>
+                <dd>Rare pairs wait longer. An open offer costs nothing, stays live while the page is open, and can be cancelled.</dd>
+              </div>
+              <div>
+                <dt>The rate is fixed at the start</dt>
+                <dd>If the market moves while people lock, you still get the amount you agreed to.</dd>
+              </div>
+              <div>
+                <dt>Collect before the deadline</dt>
+                <dd>Practice does it for you. On testnet you confirm in your wallet, and late coins return to the sender.</dd>
+              </div>
+              <div>
+                <dt>Not audited yet</dt>
+                <dd>
+                  The contract runs on testnets only and does not accept real funds. Bitcoin, Solana and Sui are practice only for now.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="receipts">
+        <div class="w pad">
+          <div class="rc">
+            <div class="in" style="padding-right: clamp(24px, 6vw, 100px)">
+              <h2>A receipt anyone can check</h2>
+              <p class="lead" style="margin-top: 22px">
+                The pattern is the hash itself: 256 squares, one for each bit. The secret on the receipt must produce that exact pattern, so
+                no one has to take our word for it.
+              </p>
+            </div>
+            <div id="receipt"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="developers">
+        <div class="w pad">
+          <div class="two in">
+            <h2>Built for agents and desks</h2>
+            <p class="lead">
+              The app and the API share one book. Quote, start, lock and collect over plain HTTP. Every new account comes with practice
+              balances.
+            </p>
+          </div>
+          <div class="win dev">
+            <div>
+              <table class="ep">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Purpose</th>
+                  </tr>
+                </thead>
+                <tbody id="ep"></tbody>
+              </table>
+            </div>
+            <div>
+              <div class="tabs" id="tabs" role="group" aria-label="API calls"></div>
+              <pre id="snip" tabindex="0"></pre>
+              <div style="padding: 0 20px 18px"><button class="btn o s" id="copy">Copy</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="source">
+        <div class="w pad">
+          <div class="src">
+            <div class="in">
+              <h2 id="os-h"></h2>
+              <p class="lead" id="os-p"></p>
+              <div class="cta">
+                <a class="btn" data-github target="_blank" rel="noopener" hidden>View on GitHub</a
+                ><a class="btn o" href="/SplyceLock.sol" target="_blank" rel="noopener">Read the contract</a>
+              </div>
+              <dl class="osf">
+                <div>
+                  <dt>Licence</dt>
+                  <dd>MIT</dd>
+                </div>
+                <div>
+                  <dt>Ways a lock can end</dt>
+                  <dd>Two: pay the receiver, or refund the sender</dd>
+                </div>
+                <div>
+                  <dt>Keys that can move locked coins</dt>
+                  <dd>None</dd>
+                </div>
+                <div>
+                  <dt>Audit</dt>
+                  <dd>Not yet</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="win code">
+              <div class="tabs" id="os-tabs" role="group" aria-label="Contract functions"></div>
+              <pre id="os-code" tabindex="0"></pre>
+              <p class="cx" id="os-say"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bl" id="token">
+        <div class="w pad">
+          <div class="rc">
+            <div class="in" style="padding-right: clamp(24px, 4vw, 70px)">
+              <h2>$SPLYCE is the bond behind every confirmation</h2>
+              <p class="lead" style="margin: 22px 0 28px">
+                Watchers will confirm locks on every chain, so a swap needs a single signature. They post $SPLYCE as a bond and lose it if
+                they lie. This is planned, and swapping works without the token today.
+              </p>
+              <table>
+                <tbody id="tk"></tbody>
+              </table>
+              <div class="cta" id="tk-b" style="margin-top: 20px"></div>
+            </div>
+            <div id="p-coin" style="height: clamp(360px, 44vw, 640px)"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="sec">
+        <div class="w">
+          <div class="fin" id="p-word"></div>
+          <div class="f">
+            <a class="brand" href="/" data-go="home"
+              ><svg aria-hidden="true"><use href="#mark" /></svg>Splyce</a
+            ><a href="#people">How it works</a><a href="#security">Security</a><a href="#developers">Developers</a
+            ><a href="/SplyceLock.sol" target="_blank" rel="noopener">Lock contract</a
+            ><a data-github target="_blank" rel="noopener" hidden>GitHub</a><span id="links"></span
+            ><a class="btn s" href="/app" data-go="app">Open app</a>
+          </div>
+          <div class="g"><span>Practice balances have no value. The lock contract has not been audited.</span><span id="px"></span></div>
+        </div>
+      </footer>
+    </main>
+
+    <div class="app v-app">
+      <aside class="side">
+        <a class="brand" href="/" data-go="home"
+          ><svg aria-hidden="true"><use href="#mark" /></svg>Splyce</a
+        ><button class="srch" id="srch" aria-label="Search and commands">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="7" cy="7" r="5" />
+            <path d="m11 11 4 4" /></svg
+          >Search<kbd>Ctrl K</kbd>
+        </button>
+        <nav class="nav" id="nav" aria-label="App"></nav>
+        <div class="bt">
+          <div class="seg" id="nets" role="group" aria-label="Network">
+            <button data-net="practice">Practice</button><button data-net="testnet">Testnet</button>
+          </div>
+          <button class="btn o s" id="theme">Light theme</button><button class="btn o" id="who" aria-haspopup="dialog"></button>
+        </div>
+      </aside>
+      <main class="page" id="page">
+        <div class="top">
+          <h1 id="pg-t">Swap</h1>
+          <dl>
+            <div>
+              <dt id="stat-h">Settled in practice</dt>
+              <dd id="s-n">0</dd>
+            </div>
+            <div>
+              <dt>Value settled</dt>
+              <dd id="s-usd">$0</dd>
+            </div>
+            <div>
+              <dt>Average time</dt>
+              <dd id="s-t">–</dd>
+            </div>
+          </dl>
+        </div>
+        <div id="p-swap">
+          <div class="sg">
+            <section class="win tk" id="card" aria-live="polite">
+              <div class="wh"><b>New swap</b></div>
+              <div class="bd sk">
+                <i style="height: 118px"></i><i style="height: 118px"></i><i style="height: 36px"></i><i style="height: 36px"></i
+                ><i style="height: 46px"></i>
+              </div>
+            </section>
+            <div>
+              <section class="win vw">
+                <div class="wh"><b>Settlement</b><span id="ins-s"></span></div>
+                <div class="view" id="stage">
+                  <div class="cap">
+                    <div>
+                      <div class="dis num" id="mid-b"></div>
+                      <p id="mid-p"></p>
+                    </div>
+                  </div>
+                </div>
+                <ol class="flow" id="flow"></ol>
+              </section>
+              <div class="low" id="side"></div>
+            </div>
+          </div>
+        </div>
+        <div id="p-book" hidden>
+          <div class="bg">
+            <section class="win">
+              <div class="wh"><b>Pairs</b><span>Gives down, wants across</span></div>
+              <div class="mx" id="mx"></div>
+              <p class="mxc" id="mx-c"></p>
+            </section>
+            <div>
+              <section class="win">
+                <div class="wh"><b>Open offers</b><button class="lk" id="f-sort">Newest first</button></div>
+                <div class="tw" id="grid"></div>
+              </section>
+              <section class="win" style="margin-top: 18px">
+                <div class="wh"><b>Your offers</b></div>
+                <div class="tw" id="mine"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+        <div id="p-activity" hidden>
+          <section class="win">
+            <div class="wh"><b>Your swaps</b></div>
+            <div class="tw" id="hist"></div>
+          </section>
+        </div>
+        <div id="p-balances" hidden>
+          <section class="win">
+            <div class="wh"><b id="bl-t">Practice balances</b><span id="bl-s"></span></div>
+            <div class="alo" id="alo" aria-hidden="true"></div>
+            <div class="tw" id="bal"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="pick" aria-labelledby="pick-h">
+      <div class="wh"><b id="pick-h"></b><button class="lk" data-close>Close</button></div>
+      <div id="pick-g"></div>
+    </dialog>
+    <dialog id="wal" aria-labelledby="wal-h">
+      <div class="wh"><b id="wal-h"></b><button class="lk" data-close>Close</button></div>
+      <div id="wal-b"></div>
+    </dialog>
+    <dialog id="pal" aria-label="Search and commands">
+      <input id="pal-i" placeholder="Try 0.1 btc to sol" autocomplete="off" aria-label="Command" />
+      <div id="pal-l" role="listbox"></div>
+    </dialog>
+    <dialog id="rcd" aria-label="Receipt">
+      <div id="rcd-b"></div>
+      <div class="x">
+        <a class="btn" id="rcd-d" download>Download</a
+        ><button class="btn o" data-close style="background: #060607; color: #fff">Close</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" popover="manual"></div>
+    <script>
+      /* %SCRIPT% */
+    </script>
+  </body>
+</html>

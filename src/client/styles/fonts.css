@@ -1,0 +1,15 @@
+/* Funnel Display for headings, Geist for everything else. Both are open fonts (SIL OFL). */
+@font-face {
+  font-family: Funnel;
+  src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/funnel-display@6.0.0/files/funnel-display-latin-wght-normal.woff2)
+    format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Geist;
+  src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@6.0.1/files/geist-latin-wght-normal.woff2)
+    format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}

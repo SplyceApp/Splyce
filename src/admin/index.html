@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Splyce admin</title>
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <style>
+      /* %STYLES% */
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1><img src="/mark-dark.svg" alt="" />Splyce admin</h1>
+      <form id="login">
+        <label>Admin key<input id="key" type="password" autocomplete="current-password" /></label>
+        <button>Open</button>
+        <p>This is the ADMIN_KEY secret from your Worker settings.</p>
+      </form>
+      <form id="site" hidden>
+        <h2>Links and token</h2>
+        <label
+          >GitHub repository<input name="github" placeholder="https://github.com/you/splyce" /><small
+            >Once set, the site says that the whole project is open source and links to it.</small
+          ></label
+        >
+        <label>X link<input name="x" placeholder="https://x.com/" /></label>
+        <label>Telegram link<input name="tg" placeholder="https://t.me/" /></label>
+        <label>Token contract address<input name="ca" placeholder="Leave empty before launch" /></label>
+        <label>Chain of the token<input name="token_chain" placeholder="Solana" /></label>
+        <label>Buy link<input name="buy" placeholder="https://" /></label>
+        <button>Save</button>
+      </form>
+      <section id="contracts" hidden>
+        <h2>Testnet lock contracts</h2>
+        <p>
+          Each button deploys the lock from your wallet with test coins. Testnet opens on the site once two chains are ready. The wallet
+          that deploys receives the 0.1% fee.
+        </p>
+        <div id="chains"></div>
+      </section>
+    </main>
+    <div id="msg" role="status"></div>
+    <script>
+      /* %SCRIPT% */
+    </script>
+  </body>
+</html>

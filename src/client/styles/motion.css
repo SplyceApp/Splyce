@@ -1,0 +1,273 @@
+/* Motion. Everything here is decoration: without scripts, or with reduced motion, the page is simply there. */
+
+@keyframes rise {
+  from {
+    transform: translateY(112%);
+  }
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+/* First visit of a session: the two halves of the mark splice together, then the mark takes its place in the
+   header while the page opens behind it. The `ready` class ends or skips the sequence. */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  --left: max(32px, (100vw - 1360px) / 2);
+  animation: intro-gone 0s 1.75s forwards;
+}
+#intro .veil {
+  position: absolute;
+  inset: 0;
+  background: #060607;
+  animation: intro-veil 0.6s 0.95s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+#intro .brand {
+  position: absolute;
+  left: var(--left);
+  top: 20px;
+  height: 24px;
+  color: #f3f4f6;
+  transform-origin: 0 50%;
+  animation: intro-land 0.8s 0.9s cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+#intro .a {
+  animation: intro-a 0.75s 0.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+#intro .b {
+  animation: intro-b 0.75s 0.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+#intro span {
+  animation: intro-word 0.6s 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes intro-a {
+  from {
+    opacity: 0;
+    transform: translate(34px, -9px);
+  }
+}
+@keyframes intro-b {
+  from {
+    opacity: 0;
+    transform: translate(-34px, 9px);
+  }
+}
+@keyframes intro-word {
+  from {
+    opacity: 0;
+    clip-path: inset(-10% 100% -10% 0);
+    transform: translateX(-10px);
+  }
+  to {
+    clip-path: inset(-10% -4% -10% 0);
+  }
+}
+@keyframes intro-land {
+  from {
+    transform: translate(calc(50vw - var(--left) - 118px), calc(50vh - 32px)) scale(2.4);
+  }
+}
+@keyframes intro-veil {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes intro-gone {
+  to {
+    visibility: hidden;
+  }
+}
+
+h1 .ln {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+h1 .ln > span {
+  display: block;
+}
+html:not(.ready) .hero .ln > span {
+  animation: rise 1s 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+html:not(.ready) .hero .ln + .ln > span {
+  animation-delay: 1.14s;
+}
+html:not(.ready) .hero .lead {
+  animation: lift 0.8s 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+html:not(.ready) .hero .cta {
+  animation: lift 0.8s 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+html:not(.ready) .hero .dock {
+  animation: lift 0.9s 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+html:not(.ready) #head .brand {
+  animation: show 0s 1.7s both;
+}
+html:not(.ready) #head nav,
+html:not(.ready) #head .btn {
+  animation: show 0.6s 1.4s both;
+}
+html.ready #intro {
+  display: none;
+}
+@media (max-width: 640px) {
+  #intro {
+    --left: 18px;
+  }
+  #intro .brand {
+    --mid: 98px;
+  }
+}
+
+/* Changing view: the old one fades, the links fly to their new place, the new one settles in around them. */
+.v-home,
+.v-app {
+  transition: opacity 0.18s;
+}
+html.leaving .v-home,
+html.leaving .v-app {
+  opacity: 0;
+}
+html.entering .side {
+  animation: enter-side 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+html.entering .v-app .top {
+  animation: lift 0.6s 0.06s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+html.entering #card {
+  animation: lift 0.7s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+html.entering .vw {
+  animation: show 0.7s 0.3s both;
+}
+html.entering #side,
+html.entering #p-book,
+html.entering #p-activity,
+html.entering #p-balances {
+  animation: lift 0.7s 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+html.entering .v-home {
+  animation: show 0.5s both;
+}
+@keyframes enter-side {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+}
+@media (max-width: 860px) {
+  html.entering .side {
+    animation: show 0.4s both;
+  }
+}
+
+/* Waiting: a row of squares with a light that travels along it. */
+.wait {
+  margin: 4px 0 16px;
+}
+.wait > div:last-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 14.5px;
+}
+.wait [data-since] {
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.sweep {
+  position: relative;
+  height: 10px;
+  --u: calc(100% / 36);
+  background: repeating-linear-gradient(90deg, var(--line) 0 calc(var(--u) * 0.62), transparent 0 var(--u));
+}
+.sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, var(--fg) 0 calc(var(--u) * 0.62), transparent 0 var(--u));
+  mask: linear-gradient(90deg, transparent, #000 45%, #000 55%, transparent) no-repeat;
+  mask-size: 46% 100%;
+  animation: sweep 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes sweep {
+  from {
+    mask-position: -90% 0;
+  }
+  to {
+    mask-position: 190% 0;
+  }
+}
+.busy {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.btn .busy {
+  margin-left: 0;
+}
+.busy i {
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  animation: busy 1.05s infinite;
+}
+.busy i:nth-child(2) {
+  animation-delay: 0.14s;
+}
+.busy i:nth-child(3) {
+  animation-delay: 0.28s;
+}
+@keyframes busy {
+  0%,
+  70%,
+  100% {
+    opacity: 0.25;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+.sk i {
+  display: block;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--pan2) 30%, var(--line) 50%, var(--pan2) 70%) 0 0/300% 100%;
+  animation: skeleton 1.8s linear infinite;
+}
+@keyframes skeleton {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+.swap-in {
+  animation: lift 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #intro {
+    display: none;
+  }
+  .sweep::after {
+    mask: none;
+    clip-path: inset(0 60% 0 0);
+  }
+}
